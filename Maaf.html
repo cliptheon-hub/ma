@@ -1,0 +1,3054 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<meta
+    name="theme-color"
+    content="#09060a"
+>
+
+<title>Untuk Kamu ❤️</title>
+
+
+<!--
+=========================================================
+   WEBSITE PERMINTAAN MAAF CINEMATIC
+   SEMUA DALAM SATU FILE
+=========================================================
+
+   CARA MENGGUNAKAN:
+
+   1. Simpan file ini sebagai:
+      index.html
+
+   2. Upload ke GitHub.
+
+   3. Aktifkan GitHub Pages.
+
+   4. Website siap dibuka dari HP.
+
+=========================================================
+-->
+
+
+<style>
+
+/* ======================================================
+   FONT
+====================================================== */
+
+@import url(
+    'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap'
+);
+
+
+/* ======================================================
+   VARIABLES
+====================================================== */
+
+:root {
+
+    --bg:
+        #09060a;
+
+    --bg-soft:
+        #140b11;
+
+    --pink:
+        #ff7196;
+
+    --pink-light:
+        #ffb3c7;
+
+    --white:
+        #fff7fa;
+
+    --text:
+        #eadce1;
+
+    --muted:
+        #9c858d;
+
+    --glass:
+        rgba(255,255,255,0.06);
+
+    --border:
+        rgba(255,255,255,0.12);
+
+    --serif:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    --sans:
+        "Inter",
+        Arial,
+        sans-serif;
+}
+
+
+/* ======================================================
+   RESET
+====================================================== */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    font-family: var(--sans);
+
+    overflow-x: hidden;
+}
+
+
+/* ======================================================
+   CUSTOM SCROLLBAR
+====================================================== */
+
+::-webkit-scrollbar {
+
+    width: 7px;
+}
+
+
+::-webkit-scrollbar-track {
+
+    background: #080508;
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background: #51202e;
+
+    border-radius: 20px;
+}
+
+
+/* ======================================================
+   GRAIN / FILM EFFECT
+====================================================== */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 999;
+
+    opacity: 0.045;
+
+    background-image:
+        url(
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"
+        );
+}
+
+
+/* ======================================================
+   PARTICLE CONTAINER
+====================================================== */
+
+#particles {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 20;
+
+    overflow: hidden;
+}
+
+
+.particle {
+
+    position: absolute;
+
+    bottom: -30px;
+
+    color: var(--pink);
+
+    opacity: 0;
+
+    animation:
+        floatUp
+        linear
+        forwards;
+}
+
+
+@keyframes floatUp {
+
+    0% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    15% {
+
+        opacity: 0.7;
+    }
+
+    100% {
+
+        transform:
+            translateY(-115vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* ======================================================
+   LOADING SCREEN
+====================================================== */
+
+#loading {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: #09060a;
+
+    z-index: 1000;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+
+#loading.hide {
+
+    opacity: 0;
+
+    visibility: hidden;
+}
+
+
+.loading-content {
+
+    width: 90%;
+
+    max-width: 400px;
+}
+
+
+.loading-heart {
+
+    font-size: 55px;
+
+    color: var(--pink);
+
+    animation:
+        heartbeat
+        1.3s
+        infinite;
+}
+
+
+.loading-text {
+
+    margin-top: 20px;
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+
+    color: var(--muted);
+}
+
+
+.loading-bar {
+
+    height: 1px;
+
+    width: 100%;
+
+    margin-top: 25px;
+
+    background: #29151d;
+
+    overflow: hidden;
+}
+
+
+.loading-progress {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: var(--pink);
+
+    animation:
+        loading
+        2.2s
+        forwards;
+}
+
+
+@keyframes loading {
+
+    to {
+
+        width: 100%;
+    }
+}
+
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+
+        transform: scale(1);
+    }
+
+    50% {
+
+        transform: scale(1.15);
+    }
+}
+
+
+/* ======================================================
+   PASSWORD SCREEN
+====================================================== */
+
+#gate {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255,80,120,0.15),
+            transparent 40%
+        ),
+        #09060a;
+
+    z-index: 900;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 25px;
+
+    transition:
+        opacity .8s ease,
+        visibility .8s ease;
+}
+
+
+#gate.hide {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+
+.gate-box {
+
+    width: 100%;
+
+    max-width: 450px;
+}
+
+
+.gate-icon {
+
+    font-size: 45px;
+
+    margin-bottom: 20px;
+}
+
+
+.gate-label {
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+
+    color: var(--pink-light);
+
+    margin-bottom: 20px;
+}
+
+
+.gate-title {
+
+    font-family: var(--serif);
+
+    font-size:
+        clamp(45px, 10vw, 75px);
+
+    font-weight: 400;
+
+    line-height: .9;
+}
+
+
+.gate-title em {
+
+    color: var(--pink-light);
+}
+
+
+.gate-description {
+
+    margin:
+        25px
+        auto;
+
+    max-width: 400px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+
+.gate-input {
+
+    width: 100%;
+
+    padding: 16px 20px;
+
+    border:
+        1px solid
+        var(--border);
+
+    background:
+        rgba(255,255,255,.04);
+
+    color: white;
+
+    outline: none;
+
+    border-radius: 50px;
+
+    text-align: center;
+
+    font-size: 15px;
+}
+
+
+.gate-input:focus {
+
+    border-color:
+        rgba(255,113,150,.6);
+}
+
+
+.gate-button {
+
+    margin-top: 14px;
+
+    width: 100%;
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background: white;
+
+    color: #281018;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+
+.gate-button:hover {
+
+    transform: translateY(-3px);
+}
+
+
+.gate-error {
+
+    min-height: 20px;
+
+    margin-top: 15px;
+
+    color: var(--pink);
+
+    font-size: 12px;
+}
+
+
+/* ======================================================
+   MUSIC
+====================================================== */
+
+.music {
+
+    position: fixed;
+
+    right: 22px;
+
+    top: 22px;
+
+    z-index: 100;
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid
+        var(--border);
+
+    background:
+        rgba(10,5,8,.65);
+
+    backdrop-filter:
+        blur(12px);
+
+    color: var(--pink-light);
+
+    cursor: pointer;
+
+    font-size: 18px;
+}
+
+
+.music.playing {
+
+    animation:
+        musicPulse
+        1.5s
+        infinite;
+}
+
+
+@keyframes musicPulse {
+
+    50% {
+
+        box-shadow:
+            0 0 0 7px
+            rgba(255,113,150,.08);
+    }
+}
+
+
+/* ======================================================
+   NAVIGATION
+====================================================== */
+
+.progress {
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 0%;
+
+    height: 2px;
+
+    background: var(--pink);
+
+    z-index: 500;
+}
+
+
+/* ======================================================
+   GENERAL SECTION
+====================================================== */
+
+section {
+
+    min-height: 100vh;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding:
+        100px
+        7vw;
+
+    overflow: hidden;
+}
+
+
+.container {
+
+    width: 100%;
+
+    max-width: 1100px;
+
+    position: relative;
+
+    z-index: 3;
+}
+
+
+.center {
+
+    text-align: center;
+}
+
+
+.eyebrow {
+
+    color: var(--pink-light);
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 25px;
+}
+
+
+h1,
+h2,
+h3 {
+
+    font-family: var(--serif);
+
+    font-weight: 400;
+}
+
+
+h2 {
+
+    font-size:
+        clamp(50px, 8vw, 100px);
+
+    line-height: .9;
+
+    letter-spacing: -.04em;
+}
+
+
+h2 em {
+
+    color: var(--pink-light);
+
+    font-style: italic;
+}
+
+
+.lead {
+
+    max-width: 650px;
+
+    margin:
+        30px
+        auto;
+
+    color: var(--muted);
+
+    font-size: 16px;
+
+    line-height: 2;
+}
+
+
+/* ======================================================
+   BUTTON
+====================================================== */
+
+.btn {
+
+    border: none;
+
+    border-radius: 50px;
+
+    padding:
+        16px
+        28px;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+
+    transition: .35s;
+}
+
+
+.btn-main {
+
+    background: white;
+
+    color: #2a1119;
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,.3);
+}
+
+
+.btn-main:hover {
+
+    transform:
+        translateY(-4px)
+        scale(1.03);
+}
+
+
+.btn-outline {
+
+    background: transparent;
+
+    border:
+        1px solid
+        var(--border);
+
+    color: var(--text);
+}
+
+
+.btn-outline:hover {
+
+    border-color: white;
+}
+
+
+/* ======================================================
+   OPENING
+====================================================== */
+
+#hero {
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255,60,110,.18),
+            transparent 34%
+        ),
+        #09060a;
+
+    text-align: center;
+}
+
+
+.hero-small {
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+
+    color: var(--pink-light);
+
+    margin-bottom: 25px;
+}
+
+
+.hero-title {
+
+    font-size:
+        clamp(
+            75px,
+            15vw,
+            180px
+        );
+
+    line-height: .78;
+}
+
+
+.hero-title span {
+
+    display: block;
+
+    color: var(--pink-light);
+
+    font-style: italic;
+}
+
+
+.hero-description {
+
+    max-width: 500px;
+
+    margin:
+        35px
+        auto;
+
+    color: var(--muted);
+
+    line-height: 1.9;
+
+    font-size: 14px;
+}
+
+
+.scroll {
+
+    position: absolute;
+
+    bottom: 30px;
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+
+    color: #624952;
+
+    animation:
+        scrollPulse
+        2s
+        infinite;
+}
+
+
+@keyframes scrollPulse {
+
+    50% {
+
+        opacity: .3;
+
+        transform:
+            translateY(5px);
+    }
+}
+
+
+/* ======================================================
+   INTRO
+====================================================== */
+
+#intro {
+
+    background:
+        linear-gradient(
+            180deg,
+            #09060a,
+            #12080e
+        );
+}
+
+
+.intro-text {
+
+    max-width: 800px;
+
+    text-align: left;
+}
+
+
+.intro-text p {
+
+    margin-top: 30px;
+
+    color: #c9b5bc;
+
+    font-size: 17px;
+
+    line-height: 2;
+}
+
+
+.divider {
+
+    width: 120px;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--pink),
+            transparent
+        );
+
+    margin-top: 40px;
+}
+
+
+/* ======================================================
+   SAD SECTION
+====================================================== */
+
+#lonely {
+
+    background:
+        radial-gradient(
+            circle at 70% 50%,
+            rgba(255,113,150,.08),
+            transparent 30%
+        ),
+        #0d070b;
+}
+
+
+.lonely-card {
+
+    padding:
+        45px;
+
+    border:
+        1px solid
+        var(--border);
+
+    background:
+        rgba(255,255,255,.025);
+
+    backdrop-filter:
+        blur(10px);
+}
+
+
+.lonely-card p {
+
+    color: #c9b5bc;
+
+    line-height: 2;
+
+    font-size: 17px;
+
+    margin-top: 25px;
+}
+
+
+.highlight {
+
+    color: var(--pink-light);
+
+    font-weight: 500;
+}
+
+
+/* ======================================================
+   MEMORY
+====================================================== */
+
+#memory {
+
+    background: #09060a;
+}
+
+
+.memory-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+
+    margin-top: 50px;
+}
+
+
+.photo {
+
+    height: 450px;
+
+    overflow: hidden;
+
+    position: relative;
+
+    background: #180a10;
+
+    border:
+        1px solid
+        var(--border);
+}
+
+
+.photo img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform 1s ease;
+}
+
+
+.photo:hover img {
+
+    transform: scale(1.05);
+}
+
+
+.photo::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            transparent 55%,
+            rgba(0,0,0,.75)
+        );
+}
+
+
+.photo-label {
+
+    position: absolute;
+
+    bottom: 25px;
+
+    left: 25px;
+
+    z-index: 2;
+
+    font-family: var(--serif);
+
+    font-size: 25px;
+}
+
+
+/* ======================================================
+   TIMELINE
+====================================================== */
+
+#timeline {
+
+    background:
+        #12080e;
+}
+
+
+.timeline {
+
+    position: relative;
+
+    margin-top: 60px;
+}
+
+
+.timeline::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 0;
+
+    bottom: 0;
+
+    width: 1px;
+
+    background:
+        var(--border);
+}
+
+
+.timeline-item {
+
+    width: 50%;
+
+    padding: 30px 45px;
+
+    position: relative;
+}
+
+
+.timeline-item:nth-child(odd) {
+
+    text-align: right;
+}
+
+
+.timeline-item:nth-child(even) {
+
+    margin-left: 50%;
+}
+
+
+.timeline-dot {
+
+    position: absolute;
+
+    top: 35px;
+
+    width: 9px;
+
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: var(--pink);
+
+    box-shadow:
+        0 0 20px
+        var(--pink);
+}
+
+
+.timeline-item:nth-child(odd)
+.timeline-dot {
+
+    right: -4px;
+}
+
+
+.timeline-item:nth-child(even)
+.timeline-dot {
+
+    left: -4px;
+}
+
+
+.timeline-date {
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    color: var(--pink-light);
+}
+
+
+.timeline-title {
+
+    font-family: var(--serif);
+
+    font-size: 32px;
+
+    margin-top: 10px;
+}
+
+
+.timeline-text {
+
+    color: var(--muted);
+
+    line-height: 1.7;
+
+    font-size: 13px;
+
+    margin-top: 10px;
+}
+
+
+/* ======================================================
+   LETTER
+====================================================== */
+
+#letter {
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255,113,150,.1),
+            transparent 40%
+        ),
+        #09060a;
+}
+
+
+.letter {
+
+    max-width: 850px;
+
+    margin:
+        45px
+        auto
+        0;
+
+    padding:
+        clamp(35px, 7vw, 80px);
+
+    background: #f5e9df;
+
+    color: #3b2229;
+
+    position: relative;
+
+    box-shadow:
+        0 35px 100px
+        rgba(0,0,0,.4);
+}
+
+
+.letter::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 15px;
+
+    border:
+        1px solid
+        rgba(60,20,30,.13);
+
+    pointer-events: none;
+}
+
+
+.letter-small {
+
+    color: #96727c;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 35px;
+}
+
+
+.letter h3 {
+
+    font-size:
+        clamp(45px, 7vw, 80px);
+
+    margin-bottom: 30px;
+}
+
+
+.letter p {
+
+    font-family: var(--serif);
+
+    font-size: 21px;
+
+    line-height: 1.7;
+
+    margin-bottom: 20px;
+}
+
+
+.letter strong {
+
+    color: #b13e60;
+}
+
+
+.signature {
+
+    margin-top: 45px;
+
+    font-style: italic;
+}
+
+
+/* ======================================================
+   QUESTION
+====================================================== */
+
+#question {
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,60,110,.18),
+            transparent 38%
+        ),
+        #09060a;
+
+    text-align: center;
+}
+
+
+.question-text {
+
+    max-width: 700px;
+
+    margin: 30px auto;
+
+    color: var(--muted);
+
+    line-height: 2;
+}
+
+
+.choices {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    margin-top: 35px;
+}
+
+
+.answer {
+
+    min-height: 30px;
+
+    margin-top: 25px;
+
+    color: var(--pink-light);
+
+    font-size: 14px;
+}
+
+
+/* ======================================================
+   ENDING
+====================================================== */
+
+#ending {
+
+    display: none;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,113,150,.25),
+            transparent 40%
+        ),
+        #09060a;
+}
+
+
+.ending-heart {
+
+    font-size: 80px;
+
+    color: var(--pink);
+
+    animation:
+        heartbeat
+        1.5s
+        infinite;
+}
+
+
+.ending-message {
+
+    max-width: 600px;
+
+    margin:
+        30px
+        auto;
+
+    color: var(--muted);
+
+    line-height: 2;
+}
+
+
+/* ======================================================
+   CONFETTI
+====================================================== */
+
+.confetti {
+
+    position: fixed;
+
+    width: 8px;
+
+    height: 12px;
+
+    top: -20px;
+
+    z-index: 700;
+
+    animation:
+        confettiFall
+        4s
+        linear
+        forwards;
+}
+
+
+@keyframes confettiFall {
+
+    100% {
+
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* ======================================================
+   REVEAL ANIMATION
+====================================================== */
+
+.reveal {
+
+    opacity: 0;
+
+    transform:
+        translateY(35px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+
+.reveal.visible {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* ======================================================
+   MOBILE
+====================================================== */
+
+@media(max-width:700px) {
+
+    section {
+
+        padding:
+            90px
+            20px;
+    }
+
+
+    .hero-title {
+
+        font-size: 72px;
+    }
+
+
+    .hero-description {
+
+        font-size: 13px;
+    }
+
+
+    h2 {
+
+        font-size: 52px;
+    }
+
+
+    .intro-text p {
+
+        font-size: 15px;
+    }
+
+
+    .memory-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .photo {
+
+        height: 330px;
+    }
+
+
+    .timeline::before {
+
+        left: 10px;
+    }
+
+
+    .timeline-item {
+
+        width: 100%;
+
+        margin-left: 0 !important;
+
+        text-align: left !important;
+
+        padding:
+            30px
+            20px
+            30px
+            40px;
+    }
+
+
+    .timeline-item:nth-child(odd)
+    .timeline-dot,
+    .timeline-item:nth-child(even)
+    .timeline-dot {
+
+        left: 6px;
+
+        right: auto;
+    }
+
+
+    .letter {
+
+        padding:
+            40px
+            25px;
+    }
+
+
+    .letter p {
+
+        font-size: 18px;
+    }
+
+
+    .choices {
+
+        flex-direction: column;
+    }
+
+
+    .choices button {
+
+        width: 100%;
+    }
+
+
+    .music {
+
+        right: 15px;
+
+        top: 15px;
+    }
+}
+
+
+/* ======================================================
+   REDUCED MOTION
+====================================================== */
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     LOADING
+===================================================== -->
+
+<div id="loading">
+
+    <div class="loading-content">
+
+        <div class="loading-heart">
+            ❤️
+        </div>
+
+        <div class="loading-text">
+            MENYIAPKAN SESUATU UNTUKMU
+        </div>
+
+        <div class="loading-bar">
+
+            <div class="loading-progress"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     PASSWORD / GATE
+===================================================== -->
+
+<div id="gate">
+
+    <div class="gate-box">
+
+        <div class="gate-icon">
+            💌
+        </div>
+
+        <div class="gate-label">
+            PESAN RAHASIA
+        </div>
+
+        <div class="gate-title">
+            Ini hanya untuk <em>kamu.</em>
+        </div>
+
+        <p class="gate-description">
+            Masukkan nama panggilan yang biasa aku gunakan
+            untuk memanggilmu.
+        </p>
+
+        <input
+            id="gateInput"
+            class="gate-input"
+            type="text"
+            placeholder="Nama panggilan..."
+            autocomplete="off"
+        >
+
+        <button
+            class="gate-button"
+            onclick="unlock()">
+
+            Buka pesannya ❤️
+
+        </button>
+
+        <div
+            id="gateError"
+            class="gate-error">
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     MUSIC BUTTON
+===================================================== -->
+
+<button
+    class="music"
+    id="musicButton"
+    onclick="toggleMusic()">
+
+    ♫
+
+</button>
+
+
+<!--
+    OPSIONAL:
+
+    Kalau ingin musik:
+
+    1. Upload lagu bernama:
+       music.webm
+
+    2. Letakkan di repository
+       yang sama dengan index.html.
+
+    3. Bagian audio di bawah akan membacanya.
+-->
+
+<audio
+    id="musicPlayer"
+    loop>
+
+    <source
+        src="music.webm"
+        type="audio/webm">
+
+</audio>
+
+
+
+<!-- =====================================================
+     PROGRESS BAR
+===================================================== -->
+
+<div
+    class="progress"
+    id="progress">
+</div>
+
+
+
+<!-- =====================================================
+     PARTICLES
+===================================================== -->
+
+<div id="particles"></div>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section id="hero">
+
+    <div class="container center">
+
+        <div class="hero-small reveal">
+            SEBUAH PESAN YANG TIDAK MUDAH DITULIS
+        </div>
+
+
+        <h1 class="hero-title reveal">
+
+            Untuk
+
+            <span>
+                kamu.
+            </span>
+
+        </h1>
+
+
+        <p class="hero-description reveal">
+
+            Aku tidak tahu apakah halaman kecil ini
+            bisa memperbaiki semuanya.
+
+            Tapi setidaknya aku ingin mencoba mengatakan
+            sesuatu yang mungkin selama ini belum
+            kusampaikan dengan benar.
+
+        </p>
+
+
+        <button
+            class="btn btn-main reveal"
+            onclick="nextSection('intro')">
+
+            Baca pesannya
+            →
+            
+        </button>
+
+    </div>
+
+
+    <div class="scroll">
+        SCROLL ↓
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     INTRO
+===================================================== -->
+
+<section id="intro">
+
+    <div class="container">
+
+        <div class="intro-text reveal">
+
+            <div class="eyebrow">
+                01 — AKU SADAR
+            </div>
+
+
+            <h2>
+
+                Aku tahu kamu
+                pernah merasa
+                <em>sendirian.</em>
+
+            </h2>
+
+
+            <p>
+
+                Aku sadar bahwa ada saat-saat ketika
+                kamu sebenarnya membutuhkan aku,
+                tetapi aku tidak hadir seperti yang
+                seharusnya.
+
+            </p>
+
+
+            <p>
+
+                Mungkin dari sisiku ada banyak hal
+                yang ingin aku jelaskan.
+
+                Tapi sekarang aku sadar bahwa menjelaskan
+                sesuatu tidak selalu berarti membenarkannya.
+
+            </p>
+
+
+            <div class="divider"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LONELY
+===================================================== -->
+
+<section id="lonely">
+
+    <div class="container">
+
+        <div class="lonely-card reveal">
+
+            <div class="eyebrow">
+                02 — TENTANG PERASAANMU
+            </div>
+
+
+            <h2>
+
+                Perasaanmu
+                <em>tetap valid.</em>
+
+            </h2>
+
+
+            <p>
+
+                Kalau sikapku membuat kamu merasa
+                tidak ditemani, tidak diperhatikan,
+                atau merasa harus menghadapi semuanya
+                sendirian, aku minta maaf.
+
+            </p>
+
+
+            <p>
+
+                Aku tidak ingin mengatakan bahwa
+                <span class="highlight">
+                    "aku punya alasan"
+                </span>
+
+                lalu menganggap semuanya selesai.
+
+            </p>
+
+
+            <p>
+
+                Karena alasan mungkin bisa menjelaskan
+                kenapa sesuatu terjadi.
+
+                Tapi alasan tidak seharusnya digunakan
+                untuk menghapus rasa sakit yang kamu rasakan.
+
+            </p>
+
+
+            <p class="highlight">
+
+                Aku salah karena membuatmu merasa sendirian.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MEMORY
+===================================================== -->
+
+<section id="memory">
+
+    <div class="container">
+
+        <div class="center reveal">
+
+            <div class="eyebrow">
+                03 — TENTANG KITA
+            </div>
+
+
+            <h2>
+
+                Karena aku masih
+                menghargai <em>kita.</em>
+
+            </h2>
+
+
+            <p class="lead">
+
+                Di antara semua hal yang terjadi,
+                aku tidak ingin melupakan hal-hal baik
+                yang pernah kita jalani bersama.
+
+            </p>
+
+        </div>
+
+
+        <div class="memory-grid">
+
+
+            <!-- FOTO 1 -->
+
+            <div class="photo reveal">
+
+                <!--
+                    GANTI "foto1.jpg"
+                    dengan foto kalian.
+
+                    Contoh:
+
+                    src="IMG_1234.jpg"
+                -->
+
+                <img
+                    src="WhatsApp Image 2026-08-30 at 00.50.00.jpeg"
+                    alt="Kenangan kita"
+                    onerror="
+                        this.style.display='none';
+                    ">
+
+
+                <div class="photo-label">
+
+                    Salah satu
+                    kenangan kita. ❤️
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FOTO 2 -->
+
+            <div class="photo reveal">
+
+                <img
+                    src="WhatsApp Image 2026-08-30 at 00.50.01.jpeg"
+                    alt="Kenangan kita"
+                    onerror="
+                        this.style.display='none';
+                    ">
+
+
+                <div class="photo-label">
+
+                    Momen yang
+                    ingin kuingat.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     TIMELINE
+===================================================== -->
+
+<section id="timeline">
+
+    <div class="container">
+
+        <div class="center reveal">
+
+            <div class="eyebrow">
+                04 — PERJALANAN KITA
+            </div>
+
+
+            <h2>
+
+                Beberapa hal
+                yang <em>kuingat.</em>
+
+            </h2>
+
+        </div>
+
+
+        <div class="timeline">
+
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-date">
+                    AWAL
+                </div>
+
+                <div class="timeline-title">
+                    Saat semuanya dimulai.
+                </div>
+
+                <div class="timeline-text">
+
+                    Saat pertama kali kita mulai
+                    saling mengenal, aku tidak pernah
+                    menyangka kita akan sampai sejauh ini.
+
+                </div>
+
+            </div>
+
+
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-date">
+                    KENANGAN
+                </div>
+
+                <div class="timeline-title">
+                    Saat kita tertawa bersama.
+                </div>
+
+                <div class="timeline-text">
+
+                    Ada banyak momen sederhana yang
+                    ternyata menjadi sesuatu yang
+                    sangat berarti buatku.
+
+                </div>
+
+            </div>
+
+
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-date">
+                    SAAT INI
+                </div>
+
+                <div class="timeline-title">
+                    Saat aku belajar.
+                </div>
+
+                <div class="timeline-text">
+
+                    Aku belajar bahwa mencintai seseorang
+                    bukan hanya tentang kata-kata,
+                    tetapi juga tentang hadir dan menjaga
+                    perasaannya.
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LETTER
+===================================================== -->
+
+<section id="letter">
+
+    <div class="container">
+
+        <div class="center reveal">
+
+            <div class="eyebrow">
+                05 — SURAT DARIKU
+            </div>
+
+        </div>
+
+
+        <div class="letter reveal">
+
+
+            <div class="letter-small">
+
+                UNTUK SESEORANG YANG BERARTI
+
+            </div>
+
+
+            <h3>
+                Maaf, ya...
+            </h3>
+
+
+            <p>
+
+                Aku ingin meminta maaf karena aku
+                sudah membuat kamu merasa kesepian.
+
+            </p>
+
+
+            <p>
+
+                Aku tahu mungkin ada banyak hal
+                yang pernah aku katakan untuk
+                menjelaskan keadaan.
+
+            </p>
+
+
+            <p>
+
+                Tapi setelah aku pikirkan lagi,
+
+                <strong>
+                    omongan yang aku keluarkan
+                    bukanlah alasan untuk membenarkan
+                    kesalahanku.
+                </strong>
+
+            </p>
+
+
+            <p>
+
+                Aku tidak ingin menggunakan kata-kata
+                sebagai tameng untuk menghindari
+                tanggung jawab.
+
+            </p>
+
+
+            <p>
+
+                Kalau kamu terluka karena sikapku,
+                aku harus berani mengakuinya.
+
+            </p>
+
+
+            <p>
+
+                Aku juga tidak ingin meminta maaf
+                hanya karena takut kehilanganmu.
+
+                Aku meminta maaf karena aku sadar
+                bahwa kamu tidak pantas dibuat
+                merasa sendirian.
+
+            </p>
+
+
+            <p>
+
+                Aku tahu satu halaman website
+                tidak akan langsung membuat semuanya
+                menjadi baik.
+
+            </p>
+
+
+            <p>
+
+                Bahkan kata "maaf" mungkin belum cukup.
+
+            </p>
+
+
+            <p>
+
+                Karena itu aku tidak ingin berhenti
+                di kata-kata.
+
+            </p>
+
+
+            <p>
+
+                <strong>
+
+                    Aku ingin membuktikannya lewat
+                    tindakan.
+
+                </strong>
+
+            </p>
+
+
+            <p>
+
+                Aku ingin belajar lebih peka.
+
+                Belajar mendengarkan.
+
+                Belajar hadir.
+
+                Dan belajar memahami bahwa terkadang
+                yang kamu butuhkan bukan jawaban,
+                tetapi seseorang yang tetap berada
+                di sampingmu.
+
+            </p>
+
+
+            <p>
+
+                Aku tidak bisa mengubah apa yang
+                sudah terjadi.
+
+                Tapi aku masih bisa memilih untuk
+                melakukan sesuatu yang lebih baik
+                mulai sekarang.
+
+            </p>
+
+
+            <p>
+
+                Terima kasih karena pernah memberikan
+                begitu banyak hal baik untukku.
+
+            </p>
+
+
+            <p>
+
+                Dan sekali lagi...
+
+            </p>
+
+
+            <p>
+
+                <strong>
+
+                    Maaf karena pernah membuatmu merasa
+                    sendirian, padahal seharusnya aku
+                    menjadi seseorang yang membuatmu
+                    merasa ditemani.
+
+                </strong>
+
+            </p>
+
+
+            <div class="signature">
+
+                Dari aku,
+
+                <br>
+
+                <strong>
+                    yang masih ingin memperbaiki semuanya. ❤️
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     QUESTION
+===================================================== -->
+
+<section id="question">
+
+    <div class="container center reveal">
+
+        <div class="eyebrow">
+            06 — AKU TIDAK MEMAKSA
+        </div>
+
+
+        <h2>
+
+            Bolehkah aku
+            mencoba
+            <em>lagi?</em>
+
+        </h2>
+
+
+        <p class="question-text">
+
+            Aku tidak meminta kamu untuk langsung
+            melupakan semuanya.
+
+            Aku juga tidak ingin memaksamu untuk
+            langsung baik-baik saja.
+
+            Aku hanya ingin tahu apakah masih ada
+            sedikit ruang untukku memperbaiki
+            semuanya.
+
+        </p>
+
+
+        <div class="choices">
+
+
+            <button
+                class="btn btn-main"
+                onclick="accept()">
+
+                Aku mau ❤️
+
+            </button>
+
+
+            <button
+                class="btn btn-outline"
+                onclick="needTime()">
+
+                Aku butuh waktu
+
+            </button>
+
+
+        </div>
+
+
+        <div
+            class="answer"
+            id="answer">
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ENDING
+===================================================== -->
+
+<section id="ending">
+
+    <div class="container center">
+
+        <div class="ending-heart">
+            ❤️
+        </div>
+
+
+        <div class="eyebrow">
+            TERIMA KASIH
+        </div>
+
+
+        <h2>
+
+            Kita perbaiki
+            <em>pelan-pelan.</em>
+
+        </h2>
+
+
+        <p class="ending-message">
+
+            Aku tidak akan menjanjikan bahwa semuanya
+            akan langsung sempurna.
+
+            Tapi aku akan berusaha agar kamu tidak lagi
+            merasa sendirian karena sikapku.
+
+            Kali ini, biarkan tindakanku yang berbicara.
+
+        </p>
+
+
+        <button
+            class="btn btn-main"
+            onclick="restart()">
+
+            ↻ Baca dari awal
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<script>
+
+/* =====================================================
+   LOADING
+===================================================== */
+
+window.addEventListener("load", function() {
+
+    setTimeout(function() {
+
+        document
+            .getElementById("loading")
+            .classList.add("hide");
+
+    }, 2300);
+
+});
+
+
+
+/* =====================================================
+   PASSWORD
+===================================================== */
+
+/*
+    GANTI PASSWORD DI SINI.
+
+    Contoh:
+
+    const correctName = "sayang";
+
+    Bisa juga:
+
+    "naya"
+    "ayang"
+    "cintaku"
+*/
+
+const correctName = "sayang";
+
+
+function unlock() {
+
+    const input =
+        document
+            .getElementById("gateInput")
+            .value
+            .trim()
+            .toLowerCase();
+
+
+    const error =
+        document
+            .getElementById("gateError");
+
+
+    if (input === correctName) {
+
+        document
+            .getElementById("gate")
+            .classList
+            .add("hide");
+
+
+        createHearts(10);
+
+
+    } else {
+
+        error.innerHTML =
+            "Hmm... coba nama panggilan yang biasa aku gunakan untukmu ❤️";
+
+    }
+
+}
+
+
+/*
+    Tekan ENTER untuk membuka.
+*/
+
+document
+    .getElementById("gateInput")
+    .addEventListener(
+        "keydown",
+        function(event) {
+
+            if (event.key === "Enter") {
+
+                unlock();
+
+            }
+
+        }
+    );
+
+
+
+/* =====================================================
+   NAVIGATE
+===================================================== */
+
+function nextSection(id) {
+
+    document
+        .getElementById(id)
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+
+
+/* =====================================================
+   MUSIC
+===================================================== */
+
+const music =
+    document.getElementById("musicPlayer");
+
+const musicButton =
+    document.getElementById("musicButton");
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        music
+            .play()
+            .then(function() {
+
+                musicButton
+                    .classList
+                    .add("playing");
+
+                musicButton.innerHTML =
+                    "❚❚";
+
+            })
+            .catch(function() {
+
+                alert(
+                    "Pastikan file musik.webm sudah diupload."
+                );
+
+            });
+
+    } else {
+
+        music.pause();
+
+        musicButton
+            .classList
+            .remove("playing");
+
+        musicButton.innerHTML =
+            "♫";
+
+    }
+
+}
+
+
+
+/* =====================================================
+   AUTO MUSIC SETELAH INTERAKSI
+===================================================== */
+
+document.addEventListener(
+    "click",
+    function() {
+
+        if (
+            music.paused &&
+            music.readyState > 0
+        ) {
+
+            /*
+                Browser mungkin tetap memblokir
+                autoplay.
+
+                Karena itu error sengaja diabaikan.
+            */
+
+            music
+                .play()
+                .then(function() {
+
+                    musicButton
+                        .classList
+                        .add("playing");
+
+                    musicButton.innerHTML =
+                        "❚❚";
+
+                })
+                .catch(function(){});
+
+        }
+
+    },
+    {
+        once: true
+    }
+);
+
+
+
+/* =====================================================
+   PROGRESS BAR
+===================================================== */
+
+window.addEventListener(
+    "scroll",
+    function() {
+
+        const scrollTop =
+            window.scrollY;
+
+        const height =
+            document.body.scrollHeight
+            -
+            window.innerHeight;
+
+        const progress =
+            (scrollTop / height) * 100;
+
+
+        document
+            .getElementById("progress")
+            .style.width =
+                progress + "%";
+
+    }
+);
+
+
+
+/* =====================================================
+   REVEAL ANIMATION
+===================================================== */
+
+const observer =
+    new IntersectionObserver(
+        function(entries) {
+
+            entries.forEach(function(entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry
+                        .target
+                        .classList
+                        .add("visible");
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.15
+        }
+    );
+
+
+document
+    .querySelectorAll(".reveal")
+    .forEach(function(element) {
+
+        observer.observe(element);
+
+    });
+
+
+
+/* =====================================================
+   FLOATING HEARTS
+===================================================== */
+
+function createHeart() {
+
+    const heart =
+        document.createElement("div");
+
+
+    heart.className =
+        "particle";
+
+
+    heart.innerHTML =
+        Math.random() > 0.4
+        ? "♥"
+        : "♡";
+
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+
+    heart.style.fontSize =
+        (
+            10 +
+            Math.random() * 22
+        ) + "px";
+
+
+    heart.style.animationDuration =
+        (
+            6 +
+            Math.random() * 7
+        ) + "s";
+
+
+    document
+        .getElementById("particles")
+        .appendChild(heart);
+
+
+    setTimeout(
+        function() {
+
+            heart.remove();
+
+        },
+        14000
+    );
+
+}
+
+
+setInterval(
+    createHeart,
+    1000
+);
+
+
+
+/* =====================================================
+   CREATE MANY HEARTS
+===================================================== */
+
+function createHearts(amount) {
+
+    for (
+        let i = 0;
+        i < amount;
+        i++
+    ) {
+
+        setTimeout(
+            function() {
+
+                createHeart();
+
+            },
+            i * 100
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   ACCEPT
+===================================================== */
+
+function accept() {
+
+    const answer =
+        document
+            .getElementById("answer");
+
+
+    answer.innerHTML =
+        "Terima kasih... aku akan berusaha membuktikannya lewat tindakan. ❤️";
+
+
+    createHearts(50);
+
+
+    setTimeout(
+        function() {
+
+            createConfetti();
+
+
+        },
+        400
+    );
+
+
+    setTimeout(
+        function() {
+
+            const ending =
+                document
+                    .getElementById("ending");
+
+
+            ending.style.display =
+                "flex";
+
+
+            ending.scrollIntoView({
+                behavior: "smooth"
+            });
+
+
+        },
+        1400
+    );
+
+}
+
+
+
+/* =====================================================
+   NEED TIME
+===================================================== */
+
+function needTime() {
+
+    const answer =
+        document
+            .getElementById("answer");
+
+
+    answer.innerHTML =
+        "Tidak apa-apa. Aku akan menghargai waktumu. Aku tidak akan memaksamu. ❤️";
+
+
+    createHearts(8);
+
+}
+
+
+
+/* =====================================================
+   CONFETTI
+===================================================== */
+
+function createConfetti() {
+
+    const symbols = [
+        "❤️",
+        "♡",
+        "✦",
+        "•"
+    ];
+
+
+    for (
+        let i = 0;
+        i < 80;
+        i++
+    ) {
+
+        const piece =
+            document
+                .createElement("div");
+
+
+        piece.className =
+            "confetti";
+
+
+        piece.innerHTML =
+            symbols[
+                Math.floor(
+                    Math.random()
+                    *
+                    symbols.length
+                )
+            ];
+
+
+        piece.style.left =
+            Math.random() * 100 + "vw";
+
+
+        piece.style.fontSize =
+            (
+                8 +
+                Math.random() * 15
+            ) + "px";
+
+
+        piece.style.animationDelay =
+            (
+                Math.random() * 1.5
+            ) + "s";
+
+
+        document
+            .body
+            .appendChild(piece);
+
+
+        setTimeout(
+            function() {
+
+                piece.remove();
+
+            },
+            6000
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   RESTART
+===================================================== */
+
+function restart() {
+
+    location.reload();
+
+}
+
+
+
+/* =====================================================
+   KEYBOARD SHORTCUT
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        /*
+            ESC = kembali ke atas
+        */
+
+        if (event.key === "Escape") {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
+```
+const music = document.getElementById("musicPlayer");
+const musicButton = document.getElementById("musicButton");
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        music.play()
+            .then(() => {
+                musicButton.innerHTML = "❚❚";
+            })
+            .catch(() => {
+                alert("Musik tidak dapat diputar. Pastikan file musik sudah di-upload.");
+            });
+
+    } else {
+
+        music.pause();
+
+        musicButton.innerHTML = "♫";
+    }
+}
